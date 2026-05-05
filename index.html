@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>即時代碼預覽器</title>
+    <style>
+        /* 基本樣式設定 */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-color: #2d2d2d;
+            color: white;
+        }
+
+        header {
+            padding: 10px 20px;
+            background-color: #1e1e1e;
+            border-bottom: 1px solid #444;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .main-container {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        /* 左側編輯區 */
+        .editor-side {
+            width: 50%;
+            display: flex;
+            flex-direction: column;
+            border-right: 2px solid #444;
+        }
+
+        .label {
+            background: #333;
+            padding: 5px 15px;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #aaa;
+        }
+
+        textarea {
+            flex: 1;
+            width: 100%;
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            padding: 15px;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 16px;
+            border: none;
+            outline: none;
+            resize: none;
+            line-height: 1.5;
+        }
+
+        /* 右側預覽區 */
+        .preview-side {
+            width: 50%;
+            display: flex;
+            flex-direction: column;
+            background-color: white;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background-color: white;
+        }
+
+        .btn-run {
+            background-color: #007acc;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            cursor: pointer;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .btn-run:hover {
+            background-color: #005f9e;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div><strong>Code Previewer</strong></div>
+    <button class="btn-run" onclick="updatePreview()">手動重新整理</button>
+</header>
+
+<div class="main-container">
+    <!-- 左側：輸入 -->
+    <div class="editor-side">
+        <div class="label">HTML / CSS / JS</div>
+        <textarea id="code-input" placeholder="在這裡輸入 HTML 代碼..." spellcheck="false"><!-- 範例代碼 -->
+<style>
+  body { font-family: sans-serif; text-align: center; padding-top: 50px; }
+  h1 { color: #007acc; }
+  button { padding: 10px 20px; cursor: pointer; }
+</style>
+
+<h1>哈囉！這是預覽效果</h1>
+<p>修改左側的代碼，右側會即時更新。</p>
+<button onclick="showAlert()">點我試試</button>
+
+<script>
+  function showAlert() {
+    alert('JavaScript 也能運作！');
+  }
+</script></textarea>
+    </div>
+
+    <!-- 右側：預覽 -->
+    <div class="preview-side">
+        <div class="label" style="background: #eee; color: #666;">預覽結果</div>
+        <iframe id="preview-frame"></iframe>
+    </div>
+</div>
+
+<script>
+    const textarea = document.getElementById('code-input');
+    const iframe = document.getElementById('preview-frame');
+
+    function updatePreview() {
+        const code = textarea.value;
+        const previewDocument = iframe.contentDocument || iframe.contentWindow.document;
+
+        previewDocument.open();
+        previewDocument.write(code);
+        previewDocument.close();
+    }
+
+    // 監聽輸入事件，達成「即時預覽」
+    textarea.addEventListener('input', updatePreview);
+
+    // 初始載入
+    window.onload = updatePreview;
+</script>
+
+</body>
+</html>
